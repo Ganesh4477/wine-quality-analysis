@@ -1,0 +1,8 @@
+*.zip
+*.jpeg
+*.jpg
+~$*
+.Rhistory
+.RData
+*.pdf
+*.docx
