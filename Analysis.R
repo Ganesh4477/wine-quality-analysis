@@ -23,3 +23,10 @@ wine <- bind_rows(red, white) %>%
   mutate(type = factor(type, levels = c("Red", "White")),
          good = quality >= 7)
 
+# ---------------------------------------------------------------------------
+# 2. Build the binary outcome
+# The cut at 7 is fixed in advance and reported in Section 1.4.
+# ---------------------------------------------------------------------------
+
+count(wine, type, good)
+
