@@ -30,3 +30,11 @@ wine <- bind_rows(red, white) %>%
 
 count(wine, type, good)
 
+# ---------------------------------------------------------------------------
+# 3. Contingency table and row percentages
+# ---------------------------------------------------------------------------
+
+tab <- table(wine$type, wine$good)
+addmargins(tab)
+round(prop.table(tab, 1), 4)
+
