@@ -38,3 +38,34 @@ tab <- table(wine$type, wine$good)
 addmargins(tab)
 round(prop.table(tab, 1), 4)
 
+# ---------------------------------------------------------------------------
+# 4. Figure 1: share rated 7 or higher, with 95% Wilson intervals
+# ---------------------------------------------------------------------------
+
+summary_tab <- wine %>%
+  group_by(type) %>%
+  summarise(n = n(), k = sum(good), p = k / n, .groups = "drop") %>%
+  mutate(z = qnorm(0.975),
+         denom = 1 + z^2 / n,
+         centre = (p + z^2 / (2 * n)) / denom,
+         half = z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2)) / denom,
+         lower = centre - half,
+         upper = centre + half)
+
+print(summary_tab)
+
+p1 <- ggplot(summary_tab, aes(x = type, y = p, fill = type)) +
+  geom_col(width = 0.45, alpha = 0.85) +
+  geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.11, linewidth = 0.8) +
+  geom_text(aes(y = upper, label = sprintf("%.1f%%", 100 * p)),
+            vjust = -0.7, size = 4) +
+  scale_fill_manual(values = c("#8C3B3B", "#D4BC5E"), name = "Wine type") +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 0.27)) +
+  labs(title = "Share of wines rated 7 or higher, by wine type",
+       x = "Wine type",
+       y = "Proportion of wines rated 7 or higher") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+
+ggsave("figures/figure1_proportions.png", p1, width = 6.2, height = 4.2, dpi = 300)
+
