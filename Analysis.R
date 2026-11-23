@@ -69,3 +69,25 @@ p1 <- ggplot(summary_tab, aes(x = type, y = p, fill = type)) +
 
 ggsave("figures/figure1_proportions.png", p1, width = 6.2, height = 4.2, dpi = 300)
 
+# ---------------------------------------------------------------------------
+# 5. Two sample test for a difference in proportions
+# ---------------------------------------------------------------------------
+
+test <- prop.test(x = c(217, 1060), n = c(1599, 4898))
+print(test)
+
+# ---------------------------------------------------------------------------
+# 6. Effect sizes
+# ---------------------------------------------------------------------------
+
+p_red <- 217 / 1599
+p_white <- 1060 / 4898
+
+risk_ratio <- p_white / p_red
+odds_ratio <- (p_white / (1 - p_white)) / (p_red / (1 - p_red))
+cohens_h <- 2 * asin(sqrt(p_white)) - 2 * asin(sqrt(p_red))
+
+cat("Risk ratio =", round(risk_ratio, 3), "\n")
+cat("Odds ratio =", round(odds_ratio, 3), "\n")
+cat("Cohen's h =", round(cohens_h, 3), "\n")
+
