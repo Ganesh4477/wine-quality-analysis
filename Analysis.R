@@ -91,3 +91,13 @@ cat("Risk ratio =", round(risk_ratio, 3), "\n")
 cat("Odds ratio =", round(odds_ratio, 3), "\n")
 cat("Cohen's h =", round(cohens_h, 3), "\n")
 
+# ---------------------------------------------------------------------------
+# 7. Sensitivity check: repeat the test without duplicate rows
+# ---------------------------------------------------------------------------
+
+clean <- wine[!duplicated(wine[, 1:12]), ]
+cat("Rows after removing duplicates =", nrow(clean), "\n")
+
+clean_tab <- table(clean$type, clean$good)
+clean_tab
+prop.test(x = clean_tab[, "TRUE"], n = rowSums(clean_tab), correct = FALSE)
