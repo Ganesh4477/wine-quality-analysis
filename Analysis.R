@@ -63,7 +63,7 @@ p1 <- ggplot(summary_tab, aes(x = type, y = p, fill = type)) +
   scale_y_continuous(labels = scales::percent, limits = c(0, 0.27)) +
   labs(title = "Share of wines rated 7 or higher, by wine type",
        x = "Wine type",
-       y = "Proportion of wines rated 7 or higher") +
+       y = "Share rated 7 or higher") +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom")
 
