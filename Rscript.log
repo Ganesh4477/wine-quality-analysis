@@ -1,0 +1,51 @@
+   type  good    n
+1   Red FALSE 1382
+2   Red  TRUE  217
+3 White FALSE 3838
+4 White  TRUE 1060
+       
+        FALSE TRUE  Sum
+  Red    1382  217 1599
+  White  3838 1060 4898
+  Sum    5220 1277 6497
+       
+         FALSE   TRUE
+  Red   0.8643 0.1357
+  White 0.7836 0.2164
+# A tibble: 2 × 10
+  type      n     k     p     z denom centre   half lower upper
+  <fct> <int> <int> <dbl> <dbl> <dbl>  <dbl>  <dbl> <dbl> <dbl>
+1 Red    1599   217 0.136  1.96  1.00  0.137 0.0168 0.120 0.153
+2 White  4898  1060 0.216  1.96  1.00  0.217 0.0115 0.205 0.228
+
+	2-sample test for equality of proportions with continuity correction
+
+data:  c(217, 1060) out of c(1599, 4898)
+X-squared = 49.209, df = 1, p-value = 2.301e-12
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ -0.10148610 -0.05992399
+sample estimates:
+   prop 1    prop 2 
+0.1357098 0.2164149 
+
+Risk ratio = 1.595 
+Odds ratio = 1.759 
+Cohen's h = 0.213 
+Rows after removing duplicates = 5318 
+       
+        FALSE TRUE
+  Red    1175  184
+  White  3135  824
+
+	2-sample test for equality of proportions without continuity correction
+
+data:  clean_tab[, "TRUE"] out of rowSums(clean_tab)
+X-squared = 34.846, df = 1, p-value = 3.568e-09
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ -0.09489411 -0.05058528
+sample estimates:
+   prop 1    prop 2 
+0.1353937 0.2081334 
+
