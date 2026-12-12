@@ -1,5 +1,5 @@
 # Analysis.R
-# 7COM1079 Final Report, Group 14
+# 7COM1079 Final Report, Group 41
 # Research question: is the proportion of wines rated 7 or higher different
 # between red and white Vinho Verde wines?
 # Runs with R 4.6 and tidyverse plus base R only.
